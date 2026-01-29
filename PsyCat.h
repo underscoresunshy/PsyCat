@@ -41,15 +41,16 @@
         To customize PsyCat.h, a programmer may [#define] one of the following macros before
         including the file:
         - [PSYCAT_PANIC(psyCat_Errno)]: When encountering an error, this macro will be envoked.
-        the argument [psyCat_Errno] is the errno resulting from the error.
+        The argument [psyCat_Errno] is the errno resulting from the error.
             - default: [exit(psyCat_Errno);]
         - [PSYCAT_DUMP_IGNORED]: [PsyCat_DumpMemoryLeaks(psyCat_OutputStream)] will print out
-        ignored allocations, with an added marker indicating they were ignored
+        ignored allocations, with an added marker indicating they were ignored.
             - default: not defined
         - [PSYCAT_STATIC]: All functions will be made [static].
             - default: not defined
 
     VERSION HISTORY:
+        v1.0.1 (28/1/26): Added missing README.md, fix gramatical errors
         v1.0.0 (28/12/25): First release, first test cases written
 
 *//*---------------------------------------------------------------------------------------------*/
@@ -63,17 +64,17 @@
 // Macro customization
 
 #ifndef PSYCAT_VERSION_CSTRING
-    // Last update: (28/12/25)
+    // Last update: (28/1/26)
 #   define PSYCAT_VERSION_MAJOR 1
-    // Last update: (28/12/25)
+    // Last update: (28/1/26)
 #   define PSYCAT_VERSION_MINOR 0
-    // Last update: (28/12/25)
-#   define PSYCAT_VERSION_REVISION 0
+    // Last update: (28/1/26)
+#   define PSYCAT_VERSION_REVISION 1
 
 #   define PSYCAT_STRINGIFY_(str) #str
 #   define PSYCAT_STRINGIFY_MACRO_(token) PSYCAT_STRINGIFY_(token)
 
-    // Last update: (28/12/25)
+    // Last update: (28/1/26)
 #   define PSYCAT_VERSION_CSTRING "v" PSYCAT_STRINGIFY_MACRO_(PSYCAT_VERSION_MAJOR) "." PSYCAT_STRINGIFY_MACRO_(PSYCAT_VERSION_MINOR)  "." PSYCAT_STRINGIFY_MACRO_(PSYCAT_VERSION_REVISION) 
 #endif
 
@@ -141,10 +142,10 @@ extern "C" {
 #   define PSYCAT_DEBUG_INFO_ARGUMENTS_
 #   define PSYCAT_DEBUG_INFO_VALUES_
 
-    // Nothing when in [_DEBUG]
+    // Nothing when not in [_DEBUG]
 #   define PsyCat_DumpMemoryLeaks(psyCat_OutputStream)
 
-    // Nothing when in [_DEBUG]
+    // Nothing when not in [_DEBUG]
 #   define PsyCat_IgnoreLeak(psyCat_Memory)
 #endif
 
