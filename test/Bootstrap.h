@@ -41,16 +41,20 @@
         To customize Boots.h, a programmer may [#define] one of the following macros before
         including the file:
         - [BOOTS_PANIC(boots_Errno)]: When encountering an error, this macro will be envoked.
-        the argument [boots_Errno] is the errno resulting from the error.
+        The argument [boots_Errno] is the errno resulting from the error.
             - default: [exit(boots_Errno);]
         - [BOOTS_DUMP_IGNORED]: [Boots_DumpMemoryLeaks(boots_OutputStream)] will print out
-        ignored allocations, with an added marker indicating they were ignored
+        ignored allocations, with an added marker indicating they were ignored.
             - default: not defined
         - [BOOTS_STATIC]: All functions will be made [static].
             - default: not defined
 
     VERSION HISTORY:
-        v1.0.0 (28/12/25): First release, first test cases written
+        v1.0.2 (29/1/26): Added section to README.md discussing MakeBootstrap.py and testing
+            Boots, as well as miscellanious punctuation, a CMake version number, and rebuilding 
+            Bootstrap.h.
+        v1.0.1 (28/1/26): Added missing README.md, fix gramatical errors.
+        v1.0.0 (28/12/25): First release, first test cases written.
 
 *//*---------------------------------------------------------------------------------------------*/
 
@@ -63,17 +67,17 @@
 // Macro customization
 
 #ifndef BOOTS_VERSION_CSTRING
-    // Last update: (28/12/25)
+    // Last update: (28/1/26)
 #   define BOOTS_VERSION_MAJOR 1
-    // Last update: (28/12/25)
+    // Last update: (28/1/26)
 #   define BOOTS_VERSION_MINOR 0
-    // Last update: (28/12/25)
-#   define BOOTS_VERSION_REVISION 0
+    // Last update: (28/1/26)
+#   define BOOTS_VERSION_REVISION 2
 
 #   define BOOTS_STRINGIFY_(str) #str
 #   define BOOTS_STRINGIFY_MACRO_(token) BOOTS_STRINGIFY_(token)
 
-    // Last update: (28/12/25)
+    // Last update: (28/1/26)
 #   define BOOTS_VERSION_CSTRING "v" BOOTS_STRINGIFY_MACRO_(BOOTS_VERSION_MAJOR) "." BOOTS_STRINGIFY_MACRO_(BOOTS_VERSION_MINOR)  "." BOOTS_STRINGIFY_MACRO_(BOOTS_VERSION_REVISION) 
 #endif
 
@@ -141,10 +145,10 @@ extern "C" {
 #   define BOOTS_DEBUG_INFO_ARGUMENTS_
 #   define BOOTS_DEBUG_INFO_VALUES_
 
-    // Nothing when in [_DEBUG]
+    // Nothing when not in [_DEBUG]
 #   define Boots_DumpMemoryLeaks(boots_OutputStream)
 
-    // Nothing when in [_DEBUG]
+    // Nothing when not in [_DEBUG]
 #   define Boots_IgnoreLeak(boots_Memory)
 #endif
 

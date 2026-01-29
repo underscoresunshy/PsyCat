@@ -50,8 +50,11 @@
             - default: not defined
 
     VERSION HISTORY:
-        v1.0.1 (28/1/26): Added missing README.md, fix gramatical errors
-        v1.0.0 (28/12/25): First release, first test cases written
+        v1.0.2 (29/1/26): Added section to README.md discussing MakeBootstrap.py and testing
+            PsyCat, as well as miscellanious punctuation, a CMake version number, and rebuilding 
+            Bootstrap.h.
+        v1.0.1 (28/1/26): Added missing README.md, fix gramatical errors.
+        v1.0.0 (28/12/25): First release, first test cases written.
 
 *//*---------------------------------------------------------------------------------------------*/
 
@@ -64,17 +67,17 @@
 // Macro customization
 
 #ifndef PSYCAT_VERSION_CSTRING
-    // Last update: (28/1/26)
+    // Last update: (29/1/26)
 #   define PSYCAT_VERSION_MAJOR 1
-    // Last update: (28/1/26)
+    // Last update: (29/1/26)
 #   define PSYCAT_VERSION_MINOR 0
-    // Last update: (28/1/26)
-#   define PSYCAT_VERSION_REVISION 1
+    // Last update: (29/1/26)
+#   define PSYCAT_VERSION_REVISION 2
 
 #   define PSYCAT_STRINGIFY_(str) #str
 #   define PSYCAT_STRINGIFY_MACRO_(token) PSYCAT_STRINGIFY_(token)
 
-    // Last update: (28/1/26)
+    // Last update: (29/1/26)
 #   define PSYCAT_VERSION_CSTRING "v" PSYCAT_STRINGIFY_MACRO_(PSYCAT_VERSION_MAJOR) "." PSYCAT_STRINGIFY_MACRO_(PSYCAT_VERSION_MINOR)  "." PSYCAT_STRINGIFY_MACRO_(PSYCAT_VERSION_REVISION) 
 #endif
 

@@ -2,7 +2,7 @@
 
 # I'm removing the hot-reload because I'm mad at VisualStudio right now
 
-project("PsyCat")
+project("PsyCat" VERSION 1.0.2)
 
 execute_process(
     COMMAND python "MakeBootstrap.py" 
